@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora</title>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function(){
+            document.querySelector('#visor').addEventListener('click', function(){
+                let total = parseInt(document.querySelector('#visor').innerHTML);
+                let operador = 0;
+                let operacion = "";
+            })
+
+            document.querySelector('#suma').addEventListener('click', function(){
+                total = parseInt(document.querySelector('#visor').innerHTML);
+                operacion = "suma";
+                operador = 0;
+                document.querySelector('#visor').innerHTML = total + "+";
+            })
+
+            document.querySelector('#resta').addEventListener('click', function(){
+                total = parseInt(document.querySelector('#visor').innerHTML);
+                operacion = "resta";
+                
+                document.querySelector('#visor').innerHTML = total + "-";
+            })
+
+            document.querySelector('#multiplicacion').addEventListener('click', function(){
+                total = parseInt(document.querySelector('#visor').innerHTML);
+                operacion = "multiplicacion";
+                operador = 0;
+                document.querySelector('#visor').innerHTML = total + "*";
+            })
+
+            document.querySelector('#division').addEventListener('click', function(){
+                total = parseInt(document.querySelector('#visor').innerHTML);
+                operacion = "division";
+                operador = 0;
+                document.querySelector('#visor').innerHTML = total + "/";
+            })
+
+            document.querySelector('#cero').addEventListener('click', function(){
+                document.querySelector('#visor').innerHTML += "0";
+                operador = 0;
+            })
+
+            document.querySelector('#uno').addEventListener('click', function(){
+                document.querySelector('#visor').innerHTML += "1";
+                operador = 1;
+            })
+
+            document.querySelector('#dos').addEventListener('click', function(){
+                document.querySelector('#visor').innerHTML += "2";
+                operador = 2;
+            })
+
+            document.querySelector('#tres').addEventListener('click', function(){
+                document.querySelector('#visor').innerHTML += "3";
+                operador = 3;
+            })
+
+            document.querySelector('#cuatro').addEventListener('click', function(){
+                document.querySelector('#visor').innerHTML += "4";
+                operador = 4;
+            })
+
+            document.querySelector('#cinco').addEventListener('click', function(){
+                document.querySelector('#visor').innerHTML += "5";
+                operador = 5;
+            })
+
+            document.querySelector('#seis').addEventListener('click', function(){
+                document.querySelector('#visor').innerHTML += "6";
+                operador = 6;
+            })
+
+            document.querySelector('#siete').addEventListener('click', function(){
+                document.querySelector('#visor').innerHTML += "7";
+                operador = 7;
+            })
+
+            document.querySelector('#ocho').addEventListener('click', function(){
+                document.querySelector('#visor').innerHTML += "8";
+                operador = 8;
+            })
+
+            document.querySelector('#nueve').addEventListener('click', function(){
+                document.querySelector('#visor').innerHTML += "9";
+                operador = 9;
+            })
+
+            document.querySelector('#igual').addEventListener('click', function(){
+                if (operacion == "suma"){
+                    total = total + operador;
+                    document.querySelector('#visor').innerHTML = total;
+
+                } else if (operacion == "resta"){
+                    total = total - operador;
+                    document.querySelector('#visor').innerHTML = total;
+                    
+                } else if (operacion == "multiplicacion"){
+                    total = total * operador;
+                    document.querySelector('#visor').innerHTML = total;
+
+                } else if (operacion == "division"){
+                    total = total / operador;
+                    document.querySelector('#visor').innerHTML = total;
+                }
+            })
+
+            document.querySelector('#clear').addEventListener('click', function(){
+                operador = 0;
+                operacion = "";
+                total = 0;
+                document.querySelector('#visor').innerHTML = total;
+            })
+
+            document.querySelector('#clearElement').addEventListener('click', function(){
+                total = document.querySelector('#visor').innerHTML.slice(0, -1);
+                document.querySelector('#visor').innerHTML = total;
+            })
+        })
+    </script>
+
+    <style>
+
+        *{
+            margin: 0;
+            padding: 0;
+        }
+
+        body{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: rgb(0, 0, 0);
+        }
+
+        .contenedor{
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            min-width: 280px;
+            width: 280px;
+            min-height: 305px;
+            height: 305px;
+            background-color: #160038;
+            margin: 0;
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        .visor{
+            display: flex;
+            flex-direction: row;
+            height: 65px;
+            width: 270px;
+            background-color: #471d70;
+            border-radius: 5px;
+            padding: 5px;
+            align-items: center;
+            justify-content: end;
+            color: #fefae0;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: xx-large;
+        }
+
+        .row-uno,
+        .row-dos{
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            align-items: center;
+            padding: 0;
+            gap: 5px;
+        }
+
+        .row-tres{
+            display: flex;
+            flex-wrap: wrap;
+            width: 100%;
+            justify-content: space-evenly;
+            align-items: center;
+        }
+
+        .mitad-izquierda{
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            gap: 5px;
+        }
+
+        .row-superior,
+        .row-inferior{
+            display: flex;
+            justify-content: flex-end;
+            gap: 5px;
+        }
+        .mitad-derecha{
+            display: flex;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        .column-izquierda{
+            display: flex;
+        }
+
+        .column-derecha{
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        button{
+            height: 50px;
+            width: 50px;
+            border-radius: 5px;
+            border: 0;
+            background-color: #471d70;
+            color: #d4d0b6;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: x-large;
+            font-weight: 200;
+        }
+
+        button:hover{
+            cursor: pointer;
+            background-color: #572b83;
+            color: white;
+        }
+
+        .button-cero{
+            height: 50px;
+            width: 160px;
+        }
+
+        .button-clear{
+            background-color: #ff400d;
+        }
+
+        .button-clear:hover{
+            background-color: #fa6137;
+            color: white;
+        }
+
+        .button-darker{
+            background-color: #320858;
+        }
+
+        .button-darker:hover{
+            background-color: #441072;
+        }
+
+        .button-igual{
+            height: 105px;
+            width: 50px;
+            background-color: #8739c7;
+        }
+
+        .button-igual:hover{
+            background-color: #a653eb;
+        }
+
+    </style>
+</head>
+
+<body>
+    <section class="contenedor">
+        <div class="contenedor-visor">
+            <h1 class="visor" id="visor"></h1>
+        </div>
+
+        <div class="row-uno">
+            <button id="siete">7</button>
+            <button id="ocho">8</button>
+            <button id="nueve">9</button>
+            <button class="button-darker" id="clearElement">ce</button>
+            <button class="button-clear" id="clear">c</button>
+        </div>
+
+        <div class="row-dos">
+            <button id="cuatro">4</button>
+            <button id="cinco">5</button>
+            <button id="seis">6</button>
+            <button class="button-darker" id="resta">-</button>
+            <button class="button-darker" id="division">/</button>
+        </div>
+
+        <div class="row-tres">
+            <div class="mitad-izquierda">
+                <div class="row-superior">
+                    <button id="uno">1</button>
+                    <button id="dos">2</button>
+                    <button id="tres">3</button>
+                </div>
+
+                <div class="row-inferior">
+                    <button class="button-cero" id="cero">0</button>
+                </div>
+            </div>
+
+            <div class="mitad-derecha">
+                <div class="column-izquierda">
+                    <button class="button-igual" id="igual">=</button>
+                </div>
+
+                <div class="column-derecha">
+                    <button class="button-darker" id="suma">+</button>
+                    <button class="button-darker" id="multiplicacion">*</button>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+</html>
