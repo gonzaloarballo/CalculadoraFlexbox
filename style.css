@@ -1,0 +1,139 @@
+*{
+    margin: 0;
+    padding: 0;
+}
+
+body{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: rgb(0, 0, 0);
+}
+
+.contenedor{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    min-width: 280px;
+    width: 280px;
+    min-height: 305px;
+    height: 305px;
+    background-color: #160038;
+    margin: 0;
+    padding: 10px;
+    border-radius: 10px;
+}
+
+.visor{
+    display: flex;
+    flex-direction: row;
+    height: 65px;
+    width: 270px;
+    background-color: #471d70;
+    border-radius: 5px;
+    padding: 5px;
+    align-items: center;
+    justify-content: end;
+    color: #fefae0;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: xx-large;
+}
+
+.row-uno,
+.row-dos{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+    gap: 5px;
+}
+
+.row-tres{
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+    justify-content: space-evenly;
+    align-items: center;
+}
+
+.mitad-izquierda{
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 5px;
+}
+
+.row-superior,
+.row-inferior{
+    display: flex;
+    justify-content: flex-end;
+    gap: 5px;
+}
+.mitad-derecha{
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+}
+
+.column-izquierda{
+    display: flex;
+}
+
+.column-derecha{
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+button{
+    height: 50px;
+    width: 50px;
+    border-radius: 5px;
+    border: 0;
+    background-color: #471d70;
+    color: #d4d0b6;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: x-large;
+    font-weight: 200;
+}
+
+button:hover{
+    cursor: pointer;
+    background-color: #572b83;
+    color: white;
+}
+
+.button-cero{
+    height: 50px;
+    width: 160px;
+}
+
+.button-clear{
+    background-color: #ff400d;
+}
+
+.button-clear:hover{
+    background-color: #fa6137;
+    color: white;
+}
+
+.button-darker{
+    background-color: #320858;
+}
+
+.button-darker:hover{
+    background-color: #441072;
+}
+
+.button-igual{
+    height: 105px;
+    width: 50px;
+    background-color: #8739c7;
+}
+
+.button-igual:hover{
+    background-color: #a653eb;
+}
